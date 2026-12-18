@@ -1,0 +1,41 @@
+# Step 2 - Rule set: how suspicious the purchase looks
+# Fuzzy rules read the amount, the recent-buy count and the country risk band;
+# each rule adds its weighted degree to a term of suspicion, which the weighted
+# average turns into a 0-100 number.
+#
+# Term curves: {ramp: [a, b]} rises 0 at a to 1 at b; singleton: n sits at n.
+inputs:
+  amount:
+    range: [0, 1000]
+    terms:
+      big:  {ramp: [100, 500]}
+      huge: {ramp: [500, 900]}
+  recent_count:
+    range: [0, 20]
+    terms:
+      many: {ramp: [3, 8]}
+  risk:
+    categories: [low, medium, high]
+    unknown: {default: low}
+outputs:
+  suspicion:
+    range: [0, 100]
+    terms:
+      watch: {singleton: 50}
+      block: {singleton: 100}
+    defuzzify: weightedAverage
+    default: 0
+    type: int
+    rounding: round
+ruleBases:
+  - name: suspicion_rules
+    aggregation: max
+    weightScale: 100
+    weighting: product
+    rules:
+      - if: {amount: big, risk: high}        # a big spend from a risky country
+        then: {suspicion: [[watch, 60]]}
+      - if: {amount: huge}                    # a very large spend on its own
+        then: {suspicion: [[block, 100]]}
+      - if: {recent_count: many, risk: medium}
+        then: {suspicion: [[watch, 40]]}

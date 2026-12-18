@@ -1,0 +1,14 @@
+apiVersion: decyra.io/v1alpha1
+kind: Script
+metadata: {name: keys}
+spec: {file: scripts/keys.txt}
+---
+apiVersion: decyra.io/v1alpha1
+kind: Script
+metadata: {name: merge}
+spec: {file: scripts/merge.txt}
+---
+apiVersion: decyra.io/v1alpha1
+kind: Script
+metadata: {name: review}
+spec: {file: scripts/review.txt}

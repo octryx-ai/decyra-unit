@@ -1,0 +1,7 @@
+library: l
+formula_sets:
+  total:
+    set:
+      - sum: event.a + event.b
+      - total: sum * 2
+    outputs: [total]

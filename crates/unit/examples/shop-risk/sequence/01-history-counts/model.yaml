@@ -1,0 +1,8 @@
+# Step 1 - Filter: how many recent buys settled
+# Counts the purchase-history rows whose status is "settled".
+types:
+  recent_count: {type: int, min: 0, max: 255}
+lists: [{name: history, columns: [ts, status, amount]}]
+history:
+  - where: status = "settled"
+    outputs: {recent_count: COUNT()}

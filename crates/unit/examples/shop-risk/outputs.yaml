@@ -1,0 +1,6 @@
+# What the unit hands back (the same name in the stream).
+- risk
+- recent_count
+- suspicion
+- score
+- action

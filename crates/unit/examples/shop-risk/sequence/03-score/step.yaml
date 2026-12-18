@@ -1,0 +1,4 @@
+# Step 3 - Formula: the score and action from suspicion
+# Passes the rule set's suspicion through as the score and derives an action.
+- score: ROUNDSCORE(suspicion)
+- action: IF(suspicion >= 75, "block", IF(suspicion >= 40, "review", "allow"))

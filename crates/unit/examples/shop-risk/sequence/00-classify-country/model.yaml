@@ -1,0 +1,9 @@
+# Step 0 - Classifier: the shopper's country to a risk band
+# Home countries are low, neighbours medium, everything else high.
+classifiers:
+  - name: risk
+    field: country
+    default: high
+    entries:
+      low: [CH, AT, DE]
+      medium: [FR, IT]

@@ -1,0 +1,13 @@
+# The unit's own functions (beside calc.yaml): visible only to this unit, grouped
+# under it in the catalogue. A project function of the same name would not clash.
+library: shop-risk-functions
+functions:
+  - name: ROUNDSCORE
+    category: helpers
+    returns: number
+    params: [{name: x, type: number}]
+    blank: Blank stays blank.
+    description: A suspicion value rounded to a whole score.
+    examples:
+      - {formula: ROUNDSCORE(81.4), result: 81.0}
+    formula: ROUND(x)

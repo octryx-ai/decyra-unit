@@ -1,0 +1,33 @@
+# Example calculation unit "shop-risk": a shop-risk score from the amount, the
+# shopper's country and a short purchase history. A small, neutral unit that
+# shows every kind of step, run in order as one formula set.
+#
+#   0  Classifier    the country to a risk band                 sequence/00-classify-country/
+#   1  MatrixFilter  how many recent buys settled               sequence/01-history-counts/
+#   2  Rule set      how suspicious the purchase looks          sequence/02-rules/
+#   3  Formula       the score and the action from suspicion    sequence/03-score/
+library: shop-risk
+processor_resources:
+  - label: shop-score
+    version: 1
+    title: Shop risk score
+    section: Score
+    tests: ./tests.yaml
+    steps:
+      - calc_set: {set: shop_score, io: {inputs: {include: inputs.yaml}, outputs: {include: outputs.yaml}}}
+blocks:
+  country_risk: {classify: {from: '${input}', model: ./sequence/00-classify-country/model.yaml#}}
+  recent_buys: {matrix_filter: {rows: '${input.history}', from: '${input}', model: ./sequence/01-history-counts/model.yaml#}}
+  assess: {fuzzy: {from: '${input}', model: ./sequence/02-rules/model.yaml#}}
+formula_sets:
+  shop_score:
+    types: {include: types.yaml}
+    set:
+      - country: in.country
+      - amount: in.amount
+      - history: in.history
+      - block: country_risk
+      - block: recent_buys
+      - block: assess
+      - include: sequence/03-score/step.yaml
+    outputs: [risk, recent_count, suspicion, score, action]

@@ -1,0 +1,25 @@
+apiVersion: decyra.io/v1alpha1
+kind: Pipeline
+metadata: {name: evaluate}
+spec:
+  timeoutMs: 50
+  nodes:
+    - {id: keys, type: rhai, scriptRef: keys}
+    - {id: entities, type: batch_lookup, datasourceRef: entities, keys: "${nodes.keys.keys}", dependsOn: [keys]}
+    - {id: review, type: rhai, scriptRef: review, dependsOn: [entities], onError: {fallback: {result: unknown}}}
+    - {id: response, type: respond, body: "${nodes.review}", dependsOn: [review]}
+    - {id: notify, type: publish, datasourceRef: events, body: "${event}", dependsOn: [response]}
+---
+apiVersion: decyra.io/v1alpha1
+kind: Pipeline
+metadata: {name: record}
+spec:
+  nodes:
+    - {id: merge, type: modify, datasourceRef: entities, key: "${event.id}", scriptRef: merge}
+    - id: count
+      type: update
+      datasourceRef: entities
+      key: "${event.id}"
+      ops: [{increment: {path: total, by: 1}}, {set: {path: country, value: NO}}, {remove: {path: n}}]
+      condition: exists
+      when: "event.count > 0"

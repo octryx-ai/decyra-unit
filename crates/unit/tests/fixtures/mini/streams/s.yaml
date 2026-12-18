@@ -1,0 +1,4 @@
+input: {http: POST /s}
+pipeline:
+  steps:
+    - formula: total

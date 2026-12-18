@@ -1,0 +1,28 @@
+# One formula set. Both spellings can be used in the same calculation.
+set:
+  - score: 0
+  - reason: {text: "ok"}
+  - name: recent
+    value: |-
+      event.history
+        .filter(tx, tx.amount > 500)
+        .filter(tx, tx.country != event.home)
+        .count()
+  - name: ReviewPayment
+    when: |-
+      event.amount > 500
+      and event.country != event.home
+      and not event.trusted
+      and recent > 3
+    then:
+      - score: score + 25
+      - reason: {text: "review"}
+  - factor:
+      cases:
+        - when: event.amount == 0
+          then: 1.2
+        - when: event.amount < 1.05
+          then: 1.1
+        - otherwise: 1 + event.amount / 5000
+      max: 2.5
+  - result: ROUND(score * factor, 2)

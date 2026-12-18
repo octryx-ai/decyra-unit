@@ -1,0 +1,23 @@
+apiVersion: decyra.io/v1alpha1
+kind: Datasource
+metadata: {name: entities}
+spec:
+  type: dynamodb
+  table: entities
+  key: {partition: {name: pk}}
+  versionField: version
+---
+apiVersion: decyra.io/v1alpha1
+kind: Datasource
+metadata: {name: events}
+spec: {type: sqs, queueUrl: "http://localhost:9324/000000000000/events"}
+---
+apiVersion: decyra.io/v1alpha1
+kind: Entrypoint
+metadata: {name: evaluate}
+spec: {type: http, method: POST, path: /evaluate, pipelineRef: evaluate, inputSchema: schemas/input.json}
+---
+apiVersion: decyra.io/v1alpha1
+kind: Entrypoint
+metadata: {name: worker}
+spec: {type: sqs, queueRef: events, pipelineRef: record, concurrency: 4}

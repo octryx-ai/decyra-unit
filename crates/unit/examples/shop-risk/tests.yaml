@@ -1,0 +1,8 @@
+# Saved cases: the input given and the outputs expected (by the resource's label).
+cases:
+  - name: low risk home country
+    given: {stream: {country: CH, amount: 100, history: [[1, settled, 50]]}}
+    expect: {values: {shop-score: {risk: low, recent_count: 1.0, suspicion: 0.0, score: 0.0, action: allow}}}
+  - name: high everything
+    given: {stream: {country: XX, amount: 900, history: [[1, settled, 10], [2, settled, 20], [3, settled, 30], [4, settled, 40]]}}
+    expect: {values: {shop-score: {risk: high, recent_count: 4.0, suspicion: 81.0, score: 81.0, action: block}}}

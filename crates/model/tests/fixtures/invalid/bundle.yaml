@@ -1,0 +1,31 @@
+apiVersion: decyra.io/v9
+kind: Datasource
+metadata: {name: wrong-version}
+spec: {type: memory}
+---
+apiVersion: decyra.io/v1alpha1
+kind: Datasource
+metadata: {name: Bad Name}
+spec: {type: memory}
+---
+apiVersion: decyra.io/v1alpha1
+kind: Entrypoint
+metadata: {name: orphan}
+spec: {type: http, method: POST, path: /run, pipelineRef: missing}
+---
+apiVersion: decyra.io/v1alpha1
+kind: Script
+metadata: {name: absent}
+spec: {file: scripts/absent.rhai}
+---
+apiVersion: decyra.io/v1alpha1
+kind: Script
+metadata: {name: absent}
+spec: {file: scripts/other.rhai}
+---
+apiVersion: decyra.io/v1alpha1
+kind: Pipeline
+metadata: {name: typo}
+spec:
+  retries: 3
+  nodes: []

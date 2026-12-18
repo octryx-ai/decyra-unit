@@ -1,0 +1,14 @@
+target/
+.DS_Store
+._*
+.env
+.env.*
+*.dcu
+*.pem
+*.key
+*.p12
+*.log
+*.vsix
+*.rhai
+/dist/
+/shop-build/

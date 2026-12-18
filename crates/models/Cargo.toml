@@ -1,0 +1,20 @@
+[package]
+name = "decyra-models"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+decyra-values = { workspace = true, features = ["typed"] }
+rustc-hash = { workspace = true }
+schemars = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true, features = ["preserve_order"] }
+
+[dev-dependencies]
+decyra-calc = { workspace = true }
+
+[lints]
+workspace = true

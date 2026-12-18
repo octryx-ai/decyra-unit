@@ -1,0 +1,7 @@
+# Layout of the history input: one row per recent purchase.
+type: matrix
+spec:
+  columns:
+    - {name: ts, type: int, min: 0, max: 4294967295}
+    - {name: status, type: text}
+    - {name: amount, type: float}

@@ -1,0 +1,7 @@
+# The value types of the unit's names.
+score: {type: int, min: 0, max: 100}
+suspicion: {type: int, min: 0, max: 100}
+recent_count: {type: int, min: 0, max: 255}
+text: [country, risk, action]
+float: [amount]
+history: {include: types/history.yaml}
